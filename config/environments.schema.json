@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DevPlataforma Environments",
+  "type": "object",
+  "required": ["activeEnvironment", "environments"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "activeEnvironment": {
+      "type": "string",
+      "description": "Nome do ambiente ativo por padrao (deve existir em environments)."
+    },
+    "environments": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/environment" }
+    }
+  },
+  "definitions": {
+    "environment": {
+      "type": "object",
+      "required": ["label", "maestro", "auth"],
+      "properties": {
+        "label": { "type": "string", "description": "Nome livre exibido na interface." },
+        "description": { "type": "string" },
+        "isProduction": { "type": "boolean", "description": "Marca como producao (confirmacao reforcada ao publicar).", "default": false },
+        "maestro": {
+          "type": "object",
+          "required": ["baseUrl"],
+          "properties": {
+            "baseUrl": { "type": "string", "description": "URL base do Maestro WebAPI (sem barra no final)." },
+            "apiVersion": { "type": "string", "default": "1.0" },
+            "insecureTLS": { "type": "boolean", "description": "Aceitar certificado TLS nao confiavel (auto-assinado/por IP).", "default": false }
+          }
+        },
+        "auth": {
+          "type": "object",
+          "required": ["mode"],
+          "properties": {
+            "mode": { "type": "string", "enum": ["token", "serviceToken", "none"] },
+            "token": { "type": "string", "description": "Bearer token (mode=token)." },
+            "authApiUrl": { "type": "string", "description": "URL da auth api (mode=serviceToken)." },
+            "serviceToken": { "type": "string", "description": "Service token a trocar por Bearer (mode=serviceToken)." }
+          }
+        },
+        "database": {
+          "type": "object",
+          "properties": {
+            "dialect": { "type": "string", "enum": ["mssql", "postgres", "mysql", "sqlite"] },
+            "host": { "type": "string" },
+            "port": { "type": "integer" },
+            "database": { "type": "string" },
+            "username": { "type": "string" },
+            "password": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

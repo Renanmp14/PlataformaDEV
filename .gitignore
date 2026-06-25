@@ -1,0 +1,11 @@
+node_modules/
+web/node_modules/
+dist/
+web/dist/
+*.log
+
+# Configuracao real com segredos (tokens/senhas). NUNCA versionar.
+config/environments.json
+
+# Mantenha versionado apenas o exemplo:
+!config/environments.example.json

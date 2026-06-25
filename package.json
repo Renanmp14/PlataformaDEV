@@ -1,0 +1,45 @@
+{
+  "name": "ska-dev-plataforma",
+  "version": "0.1.0",
+  "description": "Workbench de desenvolvimento externo para a Plataforma SKA (monta, valida e publica workflows e outros artefatos em DEV/PROD via rotas).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/server/index.ts",
+    "start": "tsx src/server/index.ts",
+    "web:install": "npm install --prefix web",
+    "web:dev": "npm run dev --prefix web",
+    "web:build": "npm run build --prefix web",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "config:check": "tsx src/cli/main.ts config:check",
+    "catalog": "tsx src/cli/main.ts catalog",
+    "workflows": "tsx src/cli/main.ts workflows",
+    "ping": "tsx src/cli/main.ts ping",
+    "db:inspect": "tsx src/cli/inspect-db.ts"
+  },
+  "keywords": [
+    "ska",
+    "maestro",
+    "workflow",
+    "low-code",
+    "devtools"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/pg": "^8.20.0",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "pg": "^8.22.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

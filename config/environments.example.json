@@ -1,0 +1,62 @@
+{
+  "$schema": "./environments.schema.json",
+  "activeEnvironment": "local",
+  "environments": {
+    "local": {
+      "label": "Meu ambiente local",
+      "description": "Exemplo de ambiente. Crie quantos quiser, com os nomes que quiser.",
+      "isProduction": false,
+      "maestro": {
+        "baseUrl": "http://localhost:5290",
+        "apiVersion": "1.0",
+        "insecureTLS": false
+      },
+      "auth": {
+        "mode": "token",
+        "token": "COLE_AQUI_O_TOKEN",
+        "authApiUrl": "",
+        "serviceToken": ""
+      },
+      "database": {
+        "dialect": "mssql",
+        "host": "localhost",
+        "port": 1433,
+        "database": "studio",
+        "username": "sa",
+        "password": "COLE_AQUI_A_SENHA"
+      }
+    },
+    "cliente_x_homolog": {
+      "label": "Cliente X - Homologacao",
+      "description": "Exemplo de ambiente remoto via HTTPS por IP.",
+      "isProduction": false,
+      "maestro": {
+        "baseUrl": "https://18.0.0.0:445/maestro",
+        "apiVersion": "1.0",
+        "insecureTLS": true
+      },
+      "auth": {
+        "mode": "token",
+        "token": "COLE_AQUI_O_TOKEN",
+        "authApiUrl": "",
+        "serviceToken": ""
+      }
+    },
+    "cliente_x_producao": {
+      "label": "Cliente X - Producao",
+      "description": "Marcado como producao: publicar exige confirmacao reforcada.",
+      "isProduction": true,
+      "maestro": {
+        "baseUrl": "https://maestro.cliente-x.com/maestro",
+        "apiVersion": "1.0",
+        "insecureTLS": false
+      },
+      "auth": {
+        "mode": "serviceToken",
+        "token": "",
+        "authApiUrl": "https://auth.cliente-x.com",
+        "serviceToken": "COLE_AQUI_O_SERVICE_TOKEN"
+      }
+    }
+  }
+}
